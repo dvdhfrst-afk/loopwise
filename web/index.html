@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>loopwise</title>
+  <meta name="description" content="Design and check feedback control loops: step, Bode and Nyquist plots, margins and live PID tuning.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1 class="brand">loopwise</h1>
+    <div class="bar-group">
+      <label for="project-select">Project</label>
+      <select id="project-select"></select>
+      <button type="button" id="new-btn">New</button>
+      <label class="file-btn" for="file-input">Open file</label>
+      <input type="file" id="file-input" class="visually-hidden" accept=".json,application/json">
+    </div>
+    <div class="bar-group">
+      <label for="save-name">Save as</label>
+      <input id="save-name" type="text" spellcheck="false" autocomplete="off" size="16" aria-describedby="save-help">
+      <span id="save-help" class="visually-hidden">File name in the project folder, without .json</span>
+      <button type="button" id="save-btn">Save</button>
+      <button type="button" id="export-btn">Download JSON</button>
+      <button type="button" id="report-btn">Text report</button>
+    </div>
+    <output id="status" class="status" role="status" aria-live="polite"></output>
+  </header>
+
+  <main class="layout">
+    <aside class="panel editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Systems</h2>
+      <p id="project-title" class="project-title"></p>
+      <div id="editor"></div>
+      <div id="problems" class="problems" role="alert" hidden></div>
+    </aside>
+
+    <section class="plots" aria-label="Plots">
+      <figure class="tile" id="step-tile">
+        <figcaption>
+          <h2 id="step-title">Closed-loop step response</h2>
+          <p id="step-caption" class="caption"></p>
+        </figcaption>
+        <label class="inline-check" id="limited-toggle-wrap" hidden>
+          <input type="checkbox" id="limited-toggle" checked> show the response with actuator limits
+        </label>
+        <canvas id="step-plot" class="plot" role="img" aria-labelledby="step-title" aria-describedby="step-caption"></canvas>
+        <output id="step-readout" class="readout">Point at the plot to read values.</output>
+      </figure>
+
+      <figure class="tile" id="nyquist-tile">
+        <figcaption>
+          <h2 id="nyquist-title">Nyquist</h2>
+          <p id="nyquist-caption" class="caption"></p>
+        </figcaption>
+        <canvas id="nyquist-plot" class="plot square" role="img" aria-labelledby="nyquist-title" aria-describedby="nyquist-caption"></canvas>
+        <output id="nyquist-readout" class="readout">Point at the curve to read values.</output>
+      </figure>
+
+      <figure class="tile wide" id="bode-tile">
+        <figcaption>
+          <h2 id="bode-title">Bode</h2>
+          <p id="bode-caption" class="caption"></p>
+        </figcaption>
+        <div class="bode-pair">
+          <canvas id="bode-mag" class="plot short" role="img" aria-label="Bode magnitude in dB against frequency" aria-describedby="bode-caption"></canvas>
+          <canvas id="bode-phase" class="plot short" role="img" aria-label="Bode phase in degrees against frequency" aria-describedby="bode-caption"></canvas>
+        </div>
+        <output id="bode-readout" class="readout">Point at either plot to read values.</output>
+      </figure>
+    </section>
+
+    <aside class="panel metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">Metrics</h2>
+      <div id="metrics"></div>
+    </aside>
+  </main>
+
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <div class="dialog-head">
+      <h2 id="report-title">Text report</h2>
+      <button type="button" id="report-close">Close</button>
+    </div>
+    <pre id="report-text"></pre>
+  </dialog>
+</body>
+</html>
