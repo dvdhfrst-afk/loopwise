@@ -1,0 +1,21 @@
+{
+  "name": "loopwise",
+  "version": "0.4.0",
+  "description": "Design and check feedback control loops: transfer functions, state space, PID, discretization, time and frequency response, margins, closed-loop simulation and a local web UI.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "loopwise": "bin/loopwise.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:engine": "node --test \"test/engine/*.test.js\"",
+    "test:ui": "node --test \"test/web/*.test.js\"",
+    "serve": "node bin/loopwise.js serve",
+    "walkthrough": "node bin/loopwise.js analyze examples/dc-motor.json"
+  }
+}

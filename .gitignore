@@ -1,0 +1,32 @@
+# dependencies (the project has none, but keep stray installs out)
+node_modules/
+
+# build and generated output
+build/
+out/
+dist/
+target/
+*.o
+
+# reports and CSV files written by the examples and tests
+reports/
+test/tmp/
+*.report.txt
+
+# python helpers
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# coverage
+coverage/
+.nyc_output/
+htmlcov/
+
+# editors and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
