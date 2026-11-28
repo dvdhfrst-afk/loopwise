@@ -18,6 +18,11 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+
+# framework caches (not used here, kept out if they appear)
+.next/
 
 # coverage
 coverage/
