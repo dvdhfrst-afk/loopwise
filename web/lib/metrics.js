@@ -13,6 +13,11 @@ function rads(x) {
   return Number.isFinite(x) ? `${fmt(x, 5)} rad/s` : 'n/a';
 }
 
+function atLimit(sat) {
+  if (!(sat.fraction > 0) || !Number.isFinite(sat.first)) return 'never';
+  return `${secs(sat.first)} to ${secs(sat.last)}`;
+}
+
 function row(id, label, value, raw, status = '', detail = '') {
   return { id, label, value, raw, status, detail };
 }
@@ -86,7 +91,7 @@ export function metricGroups(view) {
         rows: [
           row('limitedOvershoot', 'Overshoot', fmtPercent(l.metrics.overshoot), l.metrics.overshoot, l.metrics.overshoot > view.step.metrics.overshoot + 0.5 ? 'bad' : ''),
           row('limitedSettling', 'Settling time (2%)', l.metrics.settled ? secs(l.metrics.settlingTime) : 'not settled', l.metrics.settlingTime),
-          row('timeAtLimit', 'Time at a limit', fmtPercent(100 * l.saturation.fraction), l.saturation.fraction),
+          row('timeAtLimit', 'At a limit', atLimit(l.saturation), l.saturation.fraction),
           row('peakCommand', 'Largest command', fmt(l.peakCommand, 5), l.peakCommand),
         ],
       });

@@ -58,10 +58,17 @@ test('actuator limits get their own group', () => {
   assert.equal(r.limitedOvershoot.value, '33.44%');
   assert.equal(r.limitedOvershoot.status, 'bad');
   assert.equal(r.overshoot.value, '4.94%');
-  assert.equal(r.timeAtLimit.value, '23.52%');
+  assert.equal(r.timeAtLimit.value, '0 s to 2.18 s');
   assert.equal(r.peakCommand.value, '1.5');
   assert.equal(r.limitedSettling.value, '3.584 s');
   assert.equal(rowsById(groupsOf('saturated-loop.json', { simulate: false })).limitedOvershoot, undefined);
+  // A loop whose command never reaches its limits.
+  const calm = example('saturated-loop.json');
+  calm.loop.limits = { min: -100, max: 100 };
+  const c = rowsById(metricGroups(computeView(calm)));
+  assert.equal(c.timeAtLimit.value, 'never');
+  assert.equal(c.limitedOvershoot.value, c.overshoot.value);
+  assert.equal(c.limitedOvershoot.status, '');
 });
 
 test('poles show where they are and their damping', () => {
