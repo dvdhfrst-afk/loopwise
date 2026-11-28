@@ -86,6 +86,11 @@ test('default final times show the transient', () => {
   assert.equal(defaultFinalTime(tf([1], [1, 10])), 1);
   assert.equal(defaultFinalTime(tf([4], [1, 2, 4])), 10);
   assert.equal(defaultFinalTime(tf([1], [1, -1])), 10);
+  // Lightly damped: two periods count. zeta = 0.05, wn = 1: 7 / 0.05 = 140.
+  assert.equal(defaultFinalTime(tf([1], [1, 0.1, 1])), 200);
+  // Heavily damped pair (zeta 0.98) whose period (29 s) dwarfs its decay
+  // (7 / 0.98 = 7.1 s): the period does not stretch the window.
+  assert.equal(defaultFinalTime(tf([1], [1, 1.96, 1])), 10);
   const d = defaultFinalTime(tf([0.2], [1, -0.8], 0.1));
   // 7 / (ln(1.25) / 0.1) = 3.137 rounded up to whole samples
   close(d, 3.2, { atol: 1e-12 });

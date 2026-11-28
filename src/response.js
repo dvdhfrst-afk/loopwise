@@ -17,7 +17,9 @@ const MAX_DISCRETE_SAMPLES = 200000;
 /**
  * A sensible final time that shows the transient.
  * Stable: about 7 time constants of the slowest pole, at least two periods
- * of the slowest oscillation. Otherwise: based on the fastest pole.
+ * of the slowest visible oscillation (damping ratio under 0.7; a heavily
+ * damped pair barely rings and its period can be far longer than its
+ * decay). Otherwise: based on the fastest pole.
  */
 export function defaultFinalTime(sys) {
   const ts = sys.ts;
@@ -39,7 +41,7 @@ export function defaultFinalTime(sys) {
     }
     if (sigma <= 1e-9 * Math.max(1, Math.hypot(sigma, wd))) unstable = true;
     else rates.push(sigma);
-    if (wd > 0) freqs.push(wd);
+    if (wd > 0 && sigma < 0.7 * Math.hypot(sigma, wd)) freqs.push(wd);
   }
   let tf;
   if (!unstable && rates.length) {

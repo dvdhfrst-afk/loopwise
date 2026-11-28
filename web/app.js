@@ -62,6 +62,15 @@ function setStatus(text, bad = false) {
 
 // ------------------------------------------------------------------- editor
 
+const TYPE_NAMES = {
+  zpk: 'Zeros, poles and gain',
+  ss: 'State space',
+  series: 'Systems in series',
+  parallel: 'Systems in parallel',
+  feedback: 'A feedback connection',
+  discretize: 'A discretized system',
+};
+
 const PART_TITLES = { plant: 'Plant', controller: 'Controller', sensor: 'Sensor', focus: 'System' };
 
 function fieldId(part, key) {
@@ -177,7 +186,7 @@ function systemSection(part, sys) {
     } catch {
       // the problems panel already lists why
     }
-    body.push(el('p', { class: 'hint', text: `A ${sys.type} system. Edit it in the project file.` }));
+    body.push(el('p', { class: 'hint', text: `${TYPE_NAMES[sys.type] ?? sys.type}: edit it in the project file.` }));
     body.push(el('div', { class: 'readonly', text: line }));
   }
   return el('div', { class: 'section', 'data-section': part }, title, body);
