@@ -1,0 +1,35 @@
+{
+  "loopwise": 1,
+  "name": "Discrete PI loop",
+  "description": "A first-order lag 1 / (s + 1) sampled at 10 Hz through a zero-order hold, with a backward-Euler PI controller. The gains place the closed-loop poles at z = 0.6 and z = 0.4: kp = (a - 0.24) / (1 - a) and kp + ki T = a / (1 - a), with a = exp(-T).",
+  "systems": {
+    "lag": {
+      "type": "tf",
+      "num": [1],
+      "den": [1, 1]
+    },
+    "pi": {
+      "type": "pid",
+      "kp": 6.986332278029034,
+      "ki": 25.219996667460105
+    }
+  },
+  "loop": {
+    "plant": "lag",
+    "controller": "pi",
+    "sampleTime": 0.1,
+    "pidMethods": {"integrator": "backward", "derivative": "backward"}
+  },
+  "analyses": [
+    {"type": "poles", "id": "poles", "of": "closed"},
+    {"type": "step", "id": "step", "of": "closed", "tFinal": 2},
+    {"type": "margins", "id": "margins", "of": "open"},
+    {"type": "errors", "id": "errors", "of": "open"},
+    {"type": "bode", "id": "bode", "of": "open"},
+    {"type": "simulate", "id": "sim", "tFinal": 2, "substeps": 20}
+  ],
+  "requirements": [
+    {"analysis": "poles", "metric": "maxMagnitude", "max": 0.61, "label": "closed-loop poles inside |z| = 0.61"},
+    {"analysis": "errors", "metric": "stepError", "max": 0, "label": "no steady-state error to a step"}
+  ]
+}

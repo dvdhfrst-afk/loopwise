@@ -1,0 +1,34 @@
+{
+  "loopwise": 1,
+  "name": "Saturated PI loop",
+  "description": "An aggressive PI controller on 1 / (s + 1) with the command limited to +/-1.5. The linear design barely overshoots, but while the command sits at the limit the integrator keeps charging, and the real response overshoots far more. While pinned, the output is exactly 1.5 (1 - exp(-t)).",
+  "systems": {
+    "lag": {
+      "type": "tf",
+      "num": [1],
+      "den": [1, 1]
+    },
+    "pi": {
+      "type": "pid",
+      "form": "standard",
+      "kp": 10,
+      "ti": 0.5
+    }
+  },
+  "loop": {
+    "plant": "lag",
+    "controller": "pi",
+    "sampleTime": 0.01,
+    "limits": {"min": -1.5, "max": 1.5}
+  },
+  "analyses": [
+    {"type": "step", "id": "linear", "of": "closed", "tFinal": 6},
+    {"type": "simulate", "id": "limited", "tFinal": 6},
+    {"type": "simulate", "id": "unlimited", "tFinal": 6, "limits": null},
+    {"type": "margins", "id": "margins", "of": "open"}
+  ],
+  "requirements": [
+    {"analysis": "linear", "metric": "overshoot", "max": 5, "label": "linear overshoot under 5%"},
+    {"analysis": "limited", "metric": "overshoot", "max": 5, "label": "overshoot under 5% with the real actuator"}
+  ]
+}

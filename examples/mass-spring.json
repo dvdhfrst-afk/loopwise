@@ -1,0 +1,23 @@
+{
+  "loopwise": 1,
+  "name": "Mass, spring and damper in state space",
+  "description": "m x'' + c x' + k x = F with m = 1 kg, c = 0.4 N s/m, k = 4 N/m, written as x' = A x + B F, y = C x. Natural frequency 2 rad/s, damping ratio 0.1, static deflection 0.25 m per newton.",
+  "systems": {
+    "msd": {
+      "type": "ss",
+      "A": [[0, 1], [-4, -0.4]],
+      "B": [[0], [1]],
+      "C": [[1, 0]],
+      "D": [[0]],
+      "units": {"input": "N", "output": "m"}
+    }
+  },
+  "analyses": [
+    {"type": "step", "id": "step", "of": "msd"},
+    {"type": "bode", "id": "bode", "of": "msd"},
+    {"type": "poles", "id": "poles", "of": "msd"}
+  ],
+  "requirements": [
+    {"analysis": "bode", "metric": "dcGain", "min": 0.2499, "max": 0.2501, "label": "static deflection 0.25 m/N"}
+  ]
+}

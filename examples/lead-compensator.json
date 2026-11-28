@@ -1,0 +1,34 @@
+{
+  "loopwise": 1,
+  "name": "Lead compensator on a double integrator",
+  "description": "A rigid body 1 / s^2 has zero phase margin under any proportional gain. The lead K (s + 1) / (s + 10) adds asin(9/11) = 54.9 deg at sqrt(10) rad/s, and K = 10 sqrt(10) puts the gain crossover exactly there.",
+  "systems": {
+    "body": {
+      "type": "tf",
+      "num": [1],
+      "den": [1, 0, 0],
+      "units": {"input": "N m", "output": "rad"}
+    },
+    "lead": {
+      "type": "zpk",
+      "zeros": [-1],
+      "poles": [-10],
+      "gain": 31.622776601683796
+    }
+  },
+  "loop": {
+    "plant": "body",
+    "controller": "lead"
+  },
+  "analyses": [
+    {"type": "margins", "id": "margins", "of": "open"},
+    {"type": "bode", "id": "lead-bode", "of": "lead"},
+    {"type": "bode", "id": "bode", "of": "open"},
+    {"type": "step", "id": "step", "of": "closed"},
+    {"type": "margins", "id": "bare", "of": "body"}
+  ],
+  "requirements": [
+    {"analysis": "margins", "metric": "phaseMargin", "min": 50, "label": "phase margin at least 50 deg"},
+    {"analysis": "lead-bode", "metric": "maxPhase", "min": 54, "label": "lead adds at least 54 deg"}
+  ]
+}

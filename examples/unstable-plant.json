@@ -1,0 +1,31 @@
+{
+  "loopwise": 1,
+  "name": "Unstable plant stabilized by feedback",
+  "description": "An open-loop unstable plant 1 / (s - 1) under proportional feedback C = 2. The closed loop 2 / (s + 1) is stable, and a 0.5 prefilter restores unit DC gain. The Nyquist curve circles -1 once counterclockwise (N = -1, P = 1, Z = 0), and the gain margin is below 1: lowering the gain under 1 destabilizes the loop.",
+  "systems": {
+    "unstable": {
+      "type": "zpk",
+      "zeros": [],
+      "poles": [1],
+      "gain": 1
+    },
+    "c": {"type": "gain", "value": 2},
+    "pre": {"type": "gain", "value": 0.5}
+  },
+  "loop": {
+    "plant": "unstable",
+    "controller": "c",
+    "prefilter": "pre"
+  },
+  "analyses": [
+    {"type": "margins", "id": "margins", "of": "open"},
+    {"type": "nyquist", "id": "nyquist", "of": "open"},
+    {"type": "poles", "id": "poles", "of": "closed"},
+    {"type": "step", "id": "step", "of": "closed"},
+    {"type": "bode", "id": "bode", "of": "open"}
+  ],
+  "requirements": [
+    {"analysis": "nyquist", "metric": "closedLoopUnstable", "max": 0, "label": "closed loop stable (Nyquist)"},
+    {"analysis": "step", "metric": "steadyStateError", "min": -0.001, "max": 0.001, "label": "tracks a unit step"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "loopwise": 1,
+  "name": "Type-1 position loop",
+  "description": "A position servo 1 / (s (s + 10)) under proportional control K = 200. The integrator in the plant makes the loop type 1: zero error to a position step and a finite error to a ramp.",
+  "systems": {
+    "servo": {
+      "type": "tf",
+      "num": [1],
+      "den": "s (s + 10)",
+      "units": {"input": "V", "output": "rad"}
+    },
+    "k": {"type": "gain", "value": 200}
+  },
+  "loop": {
+    "plant": "servo",
+    "controller": "k"
+  },
+  "analyses": [
+    {"type": "step", "id": "step", "of": "closed"},
+    {"type": "margins", "id": "margins", "of": "open"},
+    {"type": "errors", "id": "errors", "of": "open"},
+    {"type": "bode", "id": "bode", "of": "open"},
+    {"type": "nyquist", "id": "nyquist", "of": "open"},
+    {"type": "simulate", "id": "ramp", "tFinal": 5, "reference": {"kind": "ramp", "slope": 1}}
+  ],
+  "requirements": [
+    {"analysis": "errors", "metric": "rampError", "max": 0.1, "label": "ramp following error under 0.1 rad per rad/s"},
+    {"analysis": "margins", "metric": "phaseMargin", "min": 30, "label": "phase margin at least 30 deg"},
+    {"analysis": "step", "metric": "overshoot", "max": 35, "label": "overshoot under 35%"}
+  ]
+}

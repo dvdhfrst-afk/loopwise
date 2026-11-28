@@ -1,0 +1,45 @@
+{
+  "loopwise": 1,
+  "name": "DC motor speed loop",
+  "description": "Armature-controlled DC motor (J = 0.01 kg m^2, b = 0.1 N m s, K = 0.01 V s/rad, R = 1 ohm, L = 0.5 H) with a filtered PID speed controller sampled at 1 kHz and a 12 V supply. Setpoint weights (b = 0.5, derivative on the measurement only) keep a 0.1 rad/s speed step inside the supply.",
+  "systems": {
+    "motor": {
+      "type": "tf",
+      "description": "Speed (rad/s) per armature volt: K / ((J s + b)(L s + R) + K^2)",
+      "num": [0.01],
+      "den": [0.005, 0.06, 0.1001],
+      "units": {"input": "V", "output": "rad/s"}
+    },
+    "pid": {
+      "type": "pid",
+      "form": "parallel",
+      "kp": 100,
+      "ki": 200,
+      "kd": 10,
+      "tf": 0.01,
+      "b": 0.5,
+      "c": 0
+    }
+  },
+  "loop": {
+    "plant": "motor",
+    "controller": "pid",
+    "sampleTime": 0.001,
+    "limits": {"min": -12, "max": 12}
+  },
+  "analyses": [
+    {"type": "step", "id": "step", "of": "closed", "tFinal": 3, "amplitude": 0.1},
+    {"type": "margins", "id": "margins", "of": "open"},
+    {"type": "bode", "id": "bode", "of": "open"},
+    {"type": "poles", "id": "poles", "of": "closed"},
+    {"type": "errors", "id": "errors", "of": "open"},
+    {"type": "simulate", "id": "sim", "tFinal": 3, "reference": {"kind": "step", "amplitude": 0.1}}
+  ],
+  "requirements": [
+    {"analysis": "margins", "metric": "phaseMargin", "min": 45, "label": "phase margin at least 45 deg"},
+    {"analysis": "margins", "metric": "gainMarginDb", "min": 6, "label": "gain margin at least 6 dB"},
+    {"analysis": "step", "metric": "settlingTime", "max": 2, "label": "settles within 2 s"},
+    {"analysis": "step", "metric": "overshoot", "max": 5, "label": "overshoot under 5%"},
+    {"analysis": "sim", "metric": "peakCommand", "max": 12, "label": "command stays inside the 12 V supply"}
+  ]
+}

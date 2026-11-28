@@ -1,0 +1,21 @@
+{
+  "loopwise": 1,
+  "name": "Lightly damped resonance",
+  "description": "A structural mode at 50 rad/s with 2% damping. The Bode grid packs extra points around the peak so the 28 dB resonance is resolved, and the step response rings for seconds.",
+  "systems": {
+    "mode": {
+      "type": "tf",
+      "num": "2500",
+      "den": "s^2 + 2*0.02*50 s + 2500"
+    }
+  },
+  "analyses": [
+    {"type": "bode", "id": "bode", "of": "mode"},
+    {"type": "step", "id": "step", "of": "mode", "points": 4001},
+    {"type": "poles", "id": "poles", "of": "mode"}
+  ],
+  "requirements": [
+    {"analysis": "bode", "metric": "peakGainDb", "max": 30, "label": "resonant peak under 30 dB"},
+    {"analysis": "poles", "metric": "minDamping", "min": 0.01, "label": "damping ratio at least 0.01"}
+  ]
+}

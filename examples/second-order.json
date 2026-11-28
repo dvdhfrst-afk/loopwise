@@ -1,0 +1,23 @@
+{
+  "loopwise": 1,
+  "name": "Standard second-order system",
+  "description": "wn^2 / (s^2 + 2 zeta wn s + wn^2) with zeta = 0.5 and wn = 2 rad/s. Every number has a closed form, so this is the first file to check against a textbook.",
+  "systems": {
+    "g": {
+      "type": "tf",
+      "num": [4],
+      "den": [1, 2, 4]
+    }
+  },
+  "analyses": [
+    {"type": "step", "id": "step", "of": "g"},
+    {"type": "bode", "id": "bode", "of": "g"},
+    {"type": "poles", "id": "poles", "of": "g"},
+    {"type": "impulse", "id": "impulse", "of": "g"}
+  ],
+  "requirements": [
+    {"analysis": "step", "metric": "overshoot", "max": 20, "label": "overshoot under 20%"},
+    {"analysis": "step", "metric": "settlingTime", "max": 5, "label": "settles (2%) within 5 s"},
+    {"analysis": "bode", "metric": "bandwidth", "min": 2.5, "label": "bandwidth above 2.5 rad/s"}
+  ]
+}
